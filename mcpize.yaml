@@ -1,0 +1,50 @@
+version: 1
+name: urdu-pakistan-toolkit
+description: |
+  Urdu & Pakistan Toolkit for AI agents: clean Urdu text, convert Roman Urdu to
+  Urdu script, validate Pakistani mobile and CNIC formats, clean CSV data,
+  summarize text extractively, check password strength, write amounts in
+  lakh/crore words for cheques and invoices, and convert Hijri/Gregorian dates.
+  No API keys needed, no personal data stored.
+runtime: python
+entry: src/urdu_pakistan_toolkit/server.py
+build:
+  install: pip install .
+startCommand:
+  type: http
+  command: python -m urdu_pakistan_toolkit.server
+configSchema:
+  source: code
+pricing:
+  protocol: x402
+  network: base
+  recipient: "0xc3f94318409f3329798f0a4fe495bEDB95568b72"
+  asset: usdc
+  tools:
+    - name: urdu_clean
+      price: "0.01"
+      description: Clean and normalize Urdu text
+    - name: roman_urdu_to_urdu
+      price: "0.01"
+      description: Convert Roman Urdu to Urdu script
+    - name: pk_phone_validate
+      price: "0.01"
+      description: Validate Pakistani mobile number format
+    - name: cnic_format_validate
+      price: "0.01"
+      description: Check CNIC format (13 digits)
+    - name: csv_clean
+      price: "0.01"
+      description: Clean CSV - trim, dedupe, drop empty rows
+    - name: summarize_text
+      price: "0.01"
+      description: Extractive text summary, nothing invented
+    - name: password_strength
+      price: "0.01"
+      description: Password strength check with tips
+    - name: amount_in_words
+      price: "0.01"
+      description: Amount in lakh/crore words for cheques/invoices
+    - name: hijri_convert
+      price: "0.01"
+      description: Hijri and Gregorian date conversion
